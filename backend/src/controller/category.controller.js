@@ -54,22 +54,44 @@ export const allCategory = async (_, res) => {
 };
 
 export const updateCategory = async (req, res) => {
-	const { categoryTitle, _id, categoryDescription } = req.body;
+	const { id } = req.params;
+	const { categoryTitle, categoryDescription } = req.body;
 	try {
 		const categoryToUpdate = await CategoryModel.findByIdAndUpdate(
-			{ _id },
+			{ _id: id },
 			{ categoryTitle, categoryDescription },
 			{ new: true },
 		);
-				return res.status(200).json({
-					success: true,
-					message: "category was Updated",
-					categoryToUpdate
-				});
+		return res.status(200).json({
+			success: true,
+			message: "category was Updated",
+			categoryToUpdate,
+		});
 	} catch (error) {
-				return res.status(500).json({
-					success: false,
-					message: "Internal Server Error",
-				});
+		console.log(error);
+
+		return res.status(500).json({
+			success: false,
+			message: "Internal Server Error",
+		});
+	}
+};
+export const deleteCategory = async (req, res) => {
+	const { id } = req.params;
+	try {
+		console.log("this is id", id);
+		
+	  await CategoryModel.findByIdAndDelete({ _id: id });
+		return res.status(200).json({
+			success: true,
+			message: "category was Deleted"
+			
+		});
+	} catch (error) {
+		console.log(error);
+		return res.status(500).json({
+			success: false,
+			message: "Internal Server Error",
+		});
 	}
 };

@@ -9,11 +9,11 @@ const Component = () => {
 	const [category, setCategory] = useState([]);
 	const [loading, setLoading] = useState(false);
 	const [editCategory, setEditCategory] = useState(null);
+	const [id, setId] = useState("");
 
 	const handleEdit = (categoryTitle, _id, categoryDescription) => {
-		setEditCategory({ categoryTitle, _id, categoryDescription });
+		setEditCategory({ categoryTitle, categoryDescription });
 	};
-	const handleDelete = () => [];
 	const handleChange = (e) => {
 		e.preventDefault();
 		const { value, name } = e.target;
@@ -60,8 +60,8 @@ const Component = () => {
 		e.preventDefault();
 		try {
 			setLoading(true);
-			const response = await axios.post(
-				"http://localhost:3000/api/category/update",
+			const response = await axios.put(
+				`http://localhost:3000/api/category/update/${id}`,
 				editCategory,
 				{
 					headers: {
@@ -73,7 +73,28 @@ const Component = () => {
 			console.log(response);
 			fetchCategory();
 		} catch (error) {
-			console.log(" this is the error ", error.messsage);
+			console.log(" this is the error ", error);
+		} finally {
+			setLoading(false);
+		}
+	};
+	const handleDeleteSubmit = async (idFromDelete) => {
+		console.log(idFromDelete);
+		
+		try {
+			setLoading(true);
+			const response = await axios.delete(
+				`http://localhost:3000/api/category/delete/${idFromDelete}`,
+				{
+					headers: {
+						Authorization: `Bearer ${localStorage.getItem("token")}`,
+					},
+				},
+			);
+			console.log(response);
+			fetchCategory();
+		} catch (error) {
+			console.log(" this is the error ", error);
 		} finally {
 			setLoading(false);
 		}
@@ -147,11 +168,11 @@ const Component = () => {
 			) : (
 				<div className="w-full flex">
 					<div className="grow flex gap-4 justify-center">
-						<table className="w-11/12 border-separate  rounded-xl border-spacing-x-3 border-spacing-y-6">
+						<table className="w-11/12 border-separate h-min rounded-xl border-spacing-x-3 border-spacing-y-6">
 							<thead>
 								<tr>
 									<th> index </th>
-									<th>Description</th>
+									<th> Title</th>
 									<th>Action</th>
 								</tr>
 							</thead>
@@ -171,18 +192,20 @@ const Component = () => {
 														<td className="rounded-lg w-1/4 ">
 															<div className="flex gap-3 justify-center">
 																<button
-																	onClick={() =>
+																	onClick={() => {
 																		handleEdit(
 																			categoryTitle,
-																			_id,
 																			categoryDescription,
-																		)
-																	}
+																		);
+																		setId(_id);
+																	}}
 																	className="bg-blue-600 px-3 py-2 rounded-lg">
 																	Edit
 																</button>
 																<button
-																	onClick={handleDelete}
+																	onClick={() => {
+																		handleDeleteSubmit(_id);
+																	}}
 																	className="bg-rose-600 px-3 py-2 rounded-lg">
 																	Delete
 																</button>

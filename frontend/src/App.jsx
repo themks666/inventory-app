@@ -5,6 +5,7 @@ import { ProtectedRoute } from "./utils/protectedRoute";
 import AdminDashbaord from "./pages/AdminDashbaord";
 import AdminLayout from "./layout/AdminLayout";
 import Category from "./pages/Category";
+import Suppliers from "./pages/Suppilers";
 
 const App = () => {
 	return (
@@ -37,7 +38,7 @@ const App = () => {
 						element={<>this is order</>}></Route>
 					<Route
 						path="suppliers"
-						element={<>this is suppilers</>}></Route>
+						element={<Suppliers></Suppliers>}></Route>
 					<Route
 						path="users"
 						element={<>this is users</>}></Route>
